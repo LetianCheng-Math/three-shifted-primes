@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{amssymb,mathpazo}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143653}
+\definecolor{teal}{HTML}{006A70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdfauthor={Letian Cheng},pdftitle={Three shifted primes and a question of Sierpinski}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Letian Cheng}
+\fancyhead[R]{\small\itshape\color{ink}Three shifted primes}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\sectionmark}[1]{}
+\newtheoremstyle{navy}{9pt}{8pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{navy}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pr}{\Pi}
+\newcommand{\ph}{\varphi}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal}\textsc{Research draft}\quad$\cdot$\quad 17 December 2026}\\[12pt]
+{\LARGE\bfseries\color{ink}Three shifted primes and a question of Sierpi\'nski}\\[9pt]
+{\large Letian Cheng}
+\end{center}
+\begin{abstract}
+We give a proof that every positive rational is of the form
+$(p+1)(q+1)/(r+1)$ for distinct primes $p,q,r$ with arbitrarily large pairwise gaps.
+Thus the ratio of two divisor sums can be prescribed even when the numerator is
+evaluated at a squarefree semiprime and the denominator at a prime.
+One prime $p$ can serve any fixed finite set of targets.
+The proof combines a recent bilinear estimate for shifted primes
+with the classical lower-bound sieve. When the smaller numerator prime
+lies in a suitable interval of powers of $\log X$, we obtain matching
+bounds of order $X/(\log X)^2$ for $X<r\le 2X$.
+\end{abstract}
+
+\sect{A divisor sum at a semiprime and at a prime}
+Write $\sigma(n)=\sum_{d\mid n}d$. Problem 11 on p.~83 of Moser's notes \cite{M}
+asks, with attribution to Sierpi\'nski, whether $\sigma(x)=m\sigma(y)$ is soluble
+for every positive integer $m$. The notes carry a 1957 copyright.
+For example, $\sigma(11\cdot13)=168=7\sigma(23)$.
+We show that the same pattern works for all positive rational multipliers.
+
+\begin{thm}\label{main}
+Fix a nonzero integer $\nu$. Let $\cT$ be a nonempty finite set of positive
+rationals $a/b$ in lowest terms with $(ab,\nu)=1$. For every $H>0$ there is
+a prime $p$ and, for each $g\in\cT$, primes $q_g,r_g$ such that
+\begin{equation}\label{star}
+             g=\frac{(p+\nu)(q_g+\nu)}{r_g+\nu}.
+\end{equation}
+All shifted factors are positive. The primes can all exceed $H$ and have
+pairwise distances greater than $H$, with $p$ counted just once.
+\end{thm}
+
+\begin{cor}\label{divs}
+Every $g\in\QQ_{>0}$ has infinitely many representations
+$g=\sigma(pq)/\sigma(r)$ with $p,q,r$ distinct primes.
+The same assertion holds with Euler's function $\ph$ in place of $\sigma$.
+\end{cor}
+\begin{proof}
+Take $\nu=1$ and $\nu=-1$, respectively, and use multiplicativity.
+\end{proof}
+
+For $\nu=1$ this gives $k=3$ in Elliott's bounded-factor question
+\cite[Conjecture~2]{E} and hence also gives the generation assertion there.
+For $g\ne1$, divide the representations of $g$ and $1$ to cancel $p+\nu$.
+This leaves two shifted factors on each side. The single-quotient problem
+$g=(p+1)/(q+1)$ remains separate.
+Li \cite{Li} obtains a representation with three factors on each side under
+additional analytic hypotheses. The variable-shift problem in \cite{Mx} has
+a different quantifier on the shift.
+
+For a fixed target $g=a/b$ let $N_{g,\nu}(X;T)$ count ordered triples
+of distinct primes satisfying \eqref{star} with positive shifted factors,
+\[
+         L^T<p\le L^{2T},\qquad X<r_g\le2X,\qquad L=\log X .
+\]
+Here and below $L$ refers to the large scale $X$.
+
+\begin{thm}\label{sharp}
+For every sufficiently large fixed $T$,
+\[
+                 N_{g,\nu}(X;T)\asymp_{g,\nu,T} \frac{X}{(\log X)^2}.
+\]
+More precisely, for $L^T\le Y\le L^{2T}/2$, the portion with $Y<p\le2Y$
+has order $X/((\log X)^2\log Y)$, uniformly in $Y$.
+\end{thm}
+
+\paragraph{Idea of the proof.}
+Let $e=2$ for odd $\nu$ and $e=1$ for even $\nu$. We seek primes
+\begin{equation}\label{pattern}
+         p=emd-\nu,\qquad q=an-\nu,\qquad r=bemdn-\nu.
+\end{equation}
+For each $m\le L$ coprime to $\nu$, a prime comparison estimate
+gives many choices of $n$ for all targets outside one exceptional set of
+multipliers $d$ of small reciprocal mass.
+We build enough primes $p$ whose shifted value has the required factorization
+by sieving at the much smaller scale $Y$. Summing over $m$ recovers a full
+factor of $\log Y$. The exceptional multipliers cost little even after this sum.
+
+\paragraph{Scope.}
+We use Theorem~13 of Huang et al.\ \cite{W}, a preprint of 15 December
+2026. Its arbitrary weight on the entire multiplier lets us select the
+exceptions. For weights that factor over bands of primes see Hughes
+\cite[Theorems~12 and 36]{H}. We use no Riemann hypothesis or prime-tuple
+conjecture. The proof depends on the recent estimate \eqref{outer}, whose
+proof we do not reverify here.
+
+\sect{A prime and a sifted linear form}
+Let $\PP$ denote the primes and $\pr(m)=\log m$ for primes $m$ and $0$ otherwise. For $m>0$ put
+\[
+ \Lambda_w(m)=c_w\ind_{(m,\prod_{\ell\le w}\ell)=1},
+ \qquad c_w=\prod_{\ell\le w}(1-1/\ell)^{-1},
+\]
+with $\ell$ running over primes. Take $\Lambda_w(m)=0$ for $m\le0$.
+Logarithms without a base are natural.
+
+\begin{lem}\label{sieve}
+Fix $c\ge1$, $\alpha\in\mathbb Z$ with $(c,\alpha)=1$, and $\nu\ne0$.
+Let $D\ge1$ be an integer with $D=Z^{o(1)}$, $(D,\nu)=1$ and
+$c\nu\ne D\alpha$. Suppose some residue $n$ modulo $2$ makes
+$cn-\alpha$ and $Dn-\nu$ both odd.
+For $w=(\log Z)^B$ with fixed $B>0$, uniformly in such $D$,
+\begin{equation}\label{sievemain}
+ \sum_{Z<Dn-\nu\le 2Z}\pr(cn-\alpha)\Lambda_w(Dn-\nu)
+                  \gg_{c,\alpha,\nu,B} Z/D .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $U=Z/D$. On the interval in question $cn-\alpha\asymp_c U$.
+For a prime $\ell\le w$ dividing $D$, the second form cannot vanish modulo
+$\ell$. Otherwise it vanishes in one class. Discard this class from the
+sieve conditions if $cn-\alpha$ also vanishes there, since a prime of size
+$\asymp U$ cannot be divisible by $\ell$. Denote by $\mathcal L$ the remaining
+sieving primes.
+
+For squarefree $s$ supported on $\mathcal L$, the condition $s\mid Dn-\nu$
+specifies one class of $n\bmod s$, hence one reduced class of $cn-\alpha$
+modulo $cs$. The weighted count of primes in it is
+\[
+       \frac{cU}{\ph(c)}\prod_{\ell\mid s}\rho(\ell)+E_s,\qquad
+       \rho(\ell)=\frac{\ph(c)}{\ph(c\ell)}.
+\]
+Indeed the interval for $cn-\alpha$ has length $cU$. The factor
+$\rho(\ell)$ is $1/\ell$ if $\ell\mid c$ and $1/(\ell-1)$ otherwise.
+The parity assumption excludes $\rho(2)=1$.
+
+Truncate inclusion--exclusion at the first odd integer $J\ge 40\log\log Z$.
+This is a lower bound. Since $cw^J=Z^{o(1)}$ and the moduli $cs$ are distinct,
+Bombieri--Vinogradov \cite[Theorem~17.1]{IK} at the two endpoints gives
+$\sum_{s\le w^J}|E_s|\ll U(\log U)^{-4}$ over the indicated $s$.
+Removing prime powers costs $O(w^J\sqrt U\log^2 U)$.
+As $\sum_{\ell\in\mathcal L}\rho(\ell)\le 2\log\log Z$ eventually,
+the normalized tail is bounded by
+$\sum_{j>J}(2\log\log Z)^j/j!\ll(\log Z)^{-5}$.
+Finally,
+\[
+   c_w\prod_{\ell\in\mathcal L}(1-\rho(\ell))
+   \ \ge\ \prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)>0 .
+\]
+Since $c_w\ll\log w$, both errors are negligible.
+\end{proof}
+
+
+\sect{A common set of good multipliers}
+Fix $\nu\ne0$ and take the saving exponent $5$ and size parameter $C=2$
+in \cite[Appendix A, Theorem~13]{W}. We use the following fixed-$j$
+specialization. There are constants $f>2$, $B>0$ and an integer $K\ge 10^5$
+such that, with $F=L^f$ and $w=L^B$, the estimate below holds for each
+$j=K,\ldots,K+101$. The constants are chosen before $X$ tends to infinity.
+The source allows all fixed $j$ above a threshold and all sufficiently
+large fixed $f$ and $B$.
+
+Let $\cD_j$ consist of products $d\ge F^{j^2}$ of $j$ distinct primes in
+$(F,\exp((\log L)^2)]$ with the following property. Each divisor $v>1$
+of $d$ has a divisor $v_0$ satisfying
+\begin{equation}\label{cover}
+  \omega(v_0)\le\lceil 2\sqrt j\log_2(40j)\rceil,\qquad
+  v/v_0\le v_0^{1/9},
+\end{equation}
+where $\omega$ counts distinct prime factors and $\log_2$ denotes logarithm
+to base two. Set $\cD=\bigcup_{j=K}^{K+101}\cD_j$.
+By the cited theorem, for all complex weights $|\xi|,|\gamma|\le1$,
+\begin{equation}\label{outer}
+ \left|\sum_{d\in\cD}\xi(d)
+ \sum_{X<dh-\nu\le2X}\gamma(h)(\pr-\Lambda_w)(dh-\nu)\right|
+          \ll X L^{-5}.
+\end{equation}
+Indeed the source bounds the sum over $h$ of the absolute value of the
+inner sum over $d\in\cD_j$. Multiply by $\gamma(h)$ and sum the finitely
+many bounds. In particular, $\xi$ can be chosen after $\gamma$ is fixed.
+All $d\in\cD$ are $X^{o(1)}$ and eventually coprime to $\nu$.
+
+\begin{lem}\label{outerstep}
+For each $1\le m\le L$ coprime to $\nu$ there is a set
+$\cE_m\subseteq\cD$ with
+\[
+       \sum_{d\in\cE_m}1/d\ll_{\cT,\nu} mL^{-4}.
+\]
+For every $d\in\cD\setminus\cE_m$ and every $a/b\in\cT$, there are
+$\gg_{\cT,\nu} X/(mdL^2)$ positive integers $n$ for which
+$an-\nu$ and $bemdn-\nu$ are prime and $X<bemdn-\nu\le2X$.
+\end{lem}
+
+\begin{proof}
+Fix $a/b$. Write $S_d$ for the sum of
+$\pr(an-\nu)\pr(bemdn-\nu)$ on this interval and $M_d$ for the sum with
+the second $\pr$ replaced by $\Lambda_w$.
+Choose $\gamma(bem n)=\pr(an-\nu)/(2L)$ when $an-\nu\le X^2$,
+and put it equal to zero elsewhere. This includes every relevant $n$.
+Taking $\xi(d)=\operatorname{sgn}(S_d-M_d)$ in \eqref{outer} yields
+\begin{equation}\label{dual}
+                         \sum_{d\in\cD}|S_d-M_d|\ll X L^{-4}.
+\end{equation}
+Lemma~\ref{sieve} with $c=a,\alpha=\nu,D=bemd$ gives $M_d\gg X/(md)$.
+Here $bemd>a$ eventually. For odd $\nu$ take $n$ even, and for even $\nu$
+take $n$ odd. In the latter case $a,b,m,d$ are all odd.
+Thus the $d$ for which $S_d<M_d/2$ have reciprocal sum $O(mL^{-4})$.
+Each summand is $O(L^2)$, and we take the union of the exceptional sets
+over the fixed list.
+\end{proof}
+
+
+\sect{Sifting the small prime}
+The main point is to recover a positive proportion of all primes in a
+shorter range while retaining condition \eqref{cover}.
+
+\begin{lem}\label{short}
+For every sufficiently large fixed $T$ and $L^T\le Y\le L^{2T}$,
+there are $\gg_{\nu,T}Y/\log Y$ primes $p\in(Y,2Y]$ with
+\[
+        p+\nu=emd,\qquad 1\le m\le L,\qquad (m,\nu)=1,\qquad d\in\cD.
+\]
+\end{lem}
+
+\begin{proof}
+For $1\le i\le K$ set $t_i=2f\cdot 32^{i-1}$.
+Let $u$ run over products of one prime from each of the intervals
+$(L^{t_i},L^{2t_i}]$. Take
+\[
+        T>1000\left(1+2\sum_{i=1}^{K}t_i+f(K+101)^2\right).
+\]
+For $m\le L$ coprime to $\nu$, put $B_1=emu$. Then $B_1\le Y^{1/1000}$
+for all sufficiently large $X$, with $(B_1,\nu)=1$.
+Set $z=Y^{1/100}$ and count primes $Y<p\le2Y$ for which
+\begin{equation}\label{sift}
+      p+\nu=B_1s,\qquad \text{every prime divisor of }s\text{ exceeds }z.
+\end{equation}
+
+\paragraph{The lower sieve.}
+Use weight $\log p$. If $\ell\mid\nu$, then $\ell\nmid s$, since otherwise
+$\ell\mid p$. For squarefree $v$ supported on primes $\ell\le z$ with
+$\ell\nmid\nu$, the condition $v\mid s$ puts $p$ in the reduced class
+$-\nu\bmod B_1v$. Define
+\[
+  \Delta_Y(k)=\max_{(a,k)=1}
+  \left|\sum_{\substack{Y<p\le2Y\\p\equiv a\bmod k}}\log p
+              -\frac{Y}{\ph(k)}\right|,
+\]
+where the sum runs over primes. Thus the expected mass is $Y/\ph(B_1)$,
+the local density is $\rho_{B_1}(\ell)=\ph(B_1)/\ph(B_1\ell)$, and
+the error for $v$ is bounded by $\Delta_Y(B_1v)$.
+The density is $1/\ell$ for $\ell\mid B_1$ and $1/(\ell-1)$ otherwise.
+If $2$ occurs, then $2\mid B_1$, so its density is $1/2$.
+For $2\le y<y'$ the product of $(1-\rho_{B_1}(\ell))^{-1}$ over
+$y\le\ell<y'$ in the sieve is at most
+$(\log y'/\log y)(1+O(1/\log y))$ by Mertens' theorem.
+In particular the sieve is of dimension one with uniform constants.
+
+The lower linear sieve \cite{FI} at level $R=Y^{1/4}$ has
+$\log R/\log z=25>2$. The local product is $\gg1/\log z$ by the same
+calculation. Thus the weighted count for \eqref{sift} is at least
+\begin{equation}\label{linear}
+      c_1\frac{Y}{\ph(B_1)\log z}
+             -\sum_{\substack{v\le R\\(v,\nu)=1}}\Delta_Y(B_1v)
+\end{equation}
+for some $c_1>0$. Enlarging the remainder to all such $v$ only weakens
+the lower bound.
+
+\paragraph{Averaging the remainders.}
+The factorization $B_1=emu$ determines $m,u$ uniquely once $e$ is removed,
+since every prime of $u$ exceeds $L$. A given $k=B_1v$ occurs at most
+$\tau(k)$ times, where $\tau$ counts divisors. Also $B_1R\le Y^{1/3}$.
+For any fixed $A>0$ we have
+\begin{equation}\label{wbv}
+       \sum_{k\le Y^{1/3}}\tau(k)\Delta_Y(k)
+                        \ll_A Y(\log Y)^{-A}.
+\end{equation}
+Indeed the square of the left side is bounded by
+$(\sum \Delta_Y(k))(\sum\tau(k)^2\Delta_Y(k))$.
+Bombieri--Vinogradov gives an arbitrary logarithmic saving in the first
+factor. In the second, use $\Delta_Y(k)\ll Y\log Y/k$ in this range
+and $\sum_{k\le Y}\tau(k)^2/k\ll(\log Y)^4$, by $\tau^2\le\tau_4$.
+
+\paragraph{Counting without multiplicities.}
+The main terms in \eqref{linear} sum to at least a constant times
+\[
+ \frac{Y}{\log z}
+       \left(\sum_{\substack{m\le L\\(m,\nu)=1}}\frac1m\right)
+       \prod_{i=1}^{K}\left(\sum_{L^{t_i}<\ell\le L^{2t_i}}
+                          \frac1\ell\right)
+       \gg_{\nu,T} Y .
+\]
+Here each prime sum tends to $\log 2$, and $\log z\asymp_T\log L$.
+The prime factors of $(p+\nu)/e$ in the three ranges up to $L$, in the
+selected intervals, and above $z$ recover $m,u,s$ uniquely. Thus after
+\eqref{wbv} and division by $\log(2Y)$ we have $\gg Y/\log Y$
+distinct primes. We can discard the nonsquarefree $s$ at a cost of
+$O(Y\sum_{\ell>z}\ell^{-2})=o(Y/\log Y)$ primes, since a repeated factor
+gives $\ell^2\mid p+\nu>0$.
+
+\paragraph{Checking the support.}
+Set $d=us$. Since $s\le3Y$ and all its prime factors exceed $z$,
+$d$ is squarefree with $K\le j=\omega(d)\le K+101$.
+Its prime factors exceed $F$ and are at most $3L^{2T}\le\exp((\log L)^2)$
+eventually. We have $d\ge Y/(2eL)\ge F^{j^2}$.
+For any divisor $v>1$ of $d$, retain in $v_0$ every prime of $v$ from
+$s$ and the largest one from $u$, if present. This uses at most $102$
+primes. If the largest retained prime from $u$ is in interval $i$, then
+\[
+       \log(v/v_0)\le 2\log L\sum_{k<i}t_k
+              \le \frac{2}{31}t_i\log L\le \tfrac19\log v_0 .
+\]
+If there is no such prime, $v=v_0$. This proves \eqref{cover}.
+\end{proof}
+
+\sect{Counting representations}
+
+\begin{proof}[Proof of Theorem~\ref{main} and the lower bounds in Theorem~\ref{sharp}]
+Use Lemma~\ref{short} and discard the primes with $d\in\cE_m$.
+By Lemma~\ref{outerstep} their number is at most
+\[
+       O\left(Y\sum_{\substack{m\le L\\(m,\nu)=1}}
+               \frac1m\sum_{d\in\cE_m}\frac1d\right)
+         \ll Y L^{-3}=o(Y/\log Y).
+\]
+For each surviving $p$ and each $a/b\in\cT$ there are
+$\gg X/(YL^2)$ choices of $n$ in \eqref{pattern}.
+Here $p\asymp Y$, $q\asymp_{\cT} X/Y$ and $r\asymp X$.
+To separate all the primes, choose the pairs successively.
+Each prime previously chosen rules out at most $O(H+1)$ values of $n$ for
+each of the two increasing linear forms. The number of available choices
+tends to infinity. This proves Theorem~\ref{main}.
+
+For one target, each $(p,n)$ gives a distinct ordered triple. We obtain
+$\gg X/(L^2\log Y)$ triples on each dyadic interval. Summing over
+$\asymp_T\log L$ disjoint such intervals in $(L^T,L^{2T}]$ gives the
+claimed lower bound.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{sharp}]
+Fix $Y<p\le2Y$ and put $U=X/Y$.
+We have $q\ll_{g,\nu} U$ and
+\[
+        ar=b(p+\nu)q+\nu\bigl(b(p+\nu)-a\bigr).
+\]
+Sieve the two linear forms $q$ and the right side for $q$ in its
+permitted interval. Outside the prime divisors of
+$ab\nu(p+\nu)(b(p+\nu)-a)$ they have two distinct roots modulo each prime.
+For large $Y$ the displayed product is nonzero. The upper-bound sieve in
+dimension two \cite{FI} gives
+\[
+       \ll_{g,\nu} \frac{U}{(\log U)^2}\, G(p),\qquad
+       G(p)=\prod_{\ell\mid (p+\nu)(b(p+\nu)-a)}
+                           (1+6/\ell).
+\]
+For clarity, omit $2$ and the exceptional primes from the sieve, and
+sieve up to $U^{1/20}$ at level $U^{1/2}$. All desired $q,r$ exceed
+the sifting limit. Omitting $\ell\ge3$ costs a factor
+$(1-2/\ell)^{-1}\le 1+6/\ell$, and the total remainder is
+$O(\sum_{d\le U^{1/2}}2^{\omega(d)})=O(U^{1/2}\log U)$.
+The dimension bound is uniform since omitting primes decreases the
+inverse local product.
+
+It remains to show $\sum_{Y<p\le2Y}G(p)\ll_{g,\nu}Y/\log Y$.
+Absorb primes dividing $2ab\nu$ into the constant, and expand the product
+over squarefree $d$ with weights $6^{\omega(d)}/d$.
+For $d\le\sqrt Y$ there are at most $2^{\omega(d)}$ residue classes,
+and non-reduced classes contain no such primes. Brun--Titchmarsh gives
+a total contribution
+\[
+    \ll\frac{Y}{\log Y}\sum_{d\ge1}
+              \frac{\mu^2(d)12^{\omega(d)}}{d\ph(d)}
+    \ll \frac{Y}{\log Y}.
+\]
+For each $p$, the larger divisors contribute at most
+$Y^{-1/2}7^{\omega(|(p+\nu)(b(p+\nu)-a)|)}=Y^{-1/2+o(1)}$.
+This proves the asserted mean bound. Since $\log U\sim L$, the dyadic
+upper bound follows. The full interval can be covered with $O_T(\log L)$
+dyadic intervals with $L^T\le Y\le L^{2T}$.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{E} P.~D.~T.~A. Elliott,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0886-01.pdf}{\emph{The multiplicative group of rationals generated by the shifted primes}},
+RIMS K\^oky\^uroku \textbf{886} (1994), 1--9.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
+American Mathematical Society Colloquium Publications \textbf{57}, 2010.
+\bibitem{W} C. Huang et al.,
+\href{https://doi.org/10.5281/zenodo.25250243}{\emph{Common values of Euler's function and the sum of divisors in short intervals}},
+version 1.0, 15 December 2026, Appendix A, Theorem 13, p.~16.
+\href{https://github.com/woznickiainslie141-dot/phi-sigma-common-values/blob/41a5c9c35ec80d8d2419b211d2f8024bc1e71c08/paper/a_stmt.tex}{Statement and parameters}.
+\bibitem{H} S.~D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{\emph{Two-point Chowla and multiplicative functions at shifted primes}},
+arXiv:2612.15815v1, 2026.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications \textbf{53}, 2004.
+\bibitem{Li} Q. Li,
+\href{https://doi.org/10.5281/zenodo.25262978}{\emph{Six shifted primes for every positive rational}},
+preprint, 16 December 2026.
+\bibitem{M} L. Moser,
+\href{https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/An_Introduction_to_the_Theory_of_Numbers_\%28Moser\%29/zz\%3A_Back_Matter}{\emph{An Introduction to the Theory of Numbers}},
+The Trillia Group, 2004, version of 31 July 2011,
+\emph{Unsolved Problems and Conjectures}, p.~83, Problem 11.
+\bibitem{Mx} mxym,
+\href{https://github.com/mxym/math/blob/main/research/theory-2026-11-20/strong-goldbach/elliott_four_factors/Proof.md}{\emph{Four shifted-prime factors for Elliott's multiplicative Goldbach problem, conditionally}},
+online research note, 2026.
+\end{thebibliography}
+\end{document}
